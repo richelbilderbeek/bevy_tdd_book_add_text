@@ -25,7 +25,7 @@ fn count_n_texts(app: &mut App) -> usize {
 #[cfg(test)]
 fn get_text(app: &mut App) -> String {
     let mut query = app.world_mut().query::<&Text2d>();
-    return query.single(app.world_mut()).sections[0].value.clone();
+    return query.single(app.world_mut()).unwrap().0.clone();
 }
 
 #[cfg(test)]
@@ -41,7 +41,7 @@ mod tests {
 
     #[test]
     fn test_can_create_app_from_str() {
-        create_app(String::from("irrelevant"));
+        let _app = create_app(String::from("irrelevant"));
     }
 
     #[test]
